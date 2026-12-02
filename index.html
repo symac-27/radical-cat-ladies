@@ -569,6 +569,183 @@
         right: 12px;
       }
     }
+
+    /* =========================================================
+       BELOW-MAP COMMUNITY & SWAG SECTIONS
+       Original PNG artwork; no redrawn illustrations.
+       ========================================================= */
+    .rcl-community {
+      background: var(--bg-cream);
+      overflow: hidden;
+    }
+
+    .rcl-feature {
+      position: relative;
+      width: 100%;
+      max-width: 1440px;
+      margin: 0 auto;
+      min-height: clamp(440px, 65.2vw, 940px);
+    }
+
+    .rcl-feature-copy {
+      position: absolute;
+      color: #397da7;
+      width: 46%;
+      z-index: 1;
+    }
+
+    .rcl-feature h2 {
+      font: 400 clamp(2rem, 4.8vw, 4.35rem)/1.04 'Rubik One', sans-serif;
+      color: #75a7cc;
+      letter-spacing: 0;
+      margin: 0 0 clamp(12px, 1.4vw, 22px);
+    }
+
+    .rcl-feature p {
+      font-size: clamp(0.875rem, 1.47vw, 1.32rem);
+      line-height: 1.35;
+    }
+
+    .rcl-join .rcl-feature-copy {
+      top: 14%;
+      left: 48%;
+    }
+
+    .rcl-feature-art {
+      display: block;
+      position: absolute;
+      height: auto;
+    }
+
+    .rcl-sunglasses {
+      width: 56.5%;
+      left: 3.5%;
+      bottom: 0;
+    }
+
+    .rcl-ready {
+      display: inline-block;
+      margin-top: clamp(24px, 3vw, 45px);
+      border-radius: clamp(10px, 1.35vw, 20px);
+      padding: 0.65em 0.75em;
+      background: #75a7cc;
+      color: #fff;
+      font: 400 clamp(1rem, 1.95vw, 1.75rem)/1.1 'Rubik One', sans-serif;
+      text-decoration: none;
+      transition: transform 0.18s ease, background-color 0.18s ease;
+    }
+
+    .rcl-ready:hover, .rcl-ready:focus-visible {
+      background-color: #397da7;
+      transform: translateY(-2px);
+    }
+
+    .rcl-nominate .rcl-feature-copy {
+      top: 33%;
+      left: 7.1%;
+      width: 44%;
+    }
+
+    .rcl-nominate h2 {
+      margin-bottom: clamp(22px, 3vw, 44px);
+    }
+
+    .rcl-mailbox {
+      width: 39.7%;
+      right: 4.6%;
+      bottom: 0;
+    }
+
+    .rcl-swag {
+      background: var(--map-outline);
+      padding: clamp(32px, 4.4vw, 64px) 4% clamp(30px, 4.4vw, 64px);
+      text-align: center;
+    }
+
+    .rcl-swag h2 {
+      color: var(--bg-cream);
+      font: 400 clamp(2.35rem, 5.35vw, 4.8rem)/1.1 'Rubik One', sans-serif;
+      margin-bottom: clamp(28px, 5vw, 72px);
+    }
+
+    .rcl-swag-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      max-width: 1320px;
+      margin: 0 auto;
+      gap: 4%;
+      align-items: end;
+    }
+
+    .rcl-swag-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .rcl-swag-item img {
+      display: block;
+      width: 100%;
+      height: auto;
+      object-fit: contain;
+    }
+
+    .rcl-swag-item figcaption {
+      color: #8b3c06;
+      font: 400 clamp(1.5rem, 3.15vw, 2.8rem)/1.1 'Rubik One', sans-serif;
+      margin-top: clamp(8px, 1.4vw, 20px);
+      text-transform: uppercase;
+    }
+
+    @media (max-width: 640px) {
+      .rcl-feature {
+        display: flex;
+        flex-direction: column;
+        min-height: 0;
+        padding: 48px 7% 0;
+        gap: 24px;
+      }
+
+      .rcl-feature .rcl-feature-copy {
+        position: relative;
+        top: auto;
+        left: auto;
+        width: 100%;
+      }
+
+      .rcl-feature h2 {
+        font-size: clamp(1.8rem, 6.8vw, 2.75rem);
+      }
+
+      .rcl-feature p {
+        font-size: 1rem;
+        line-height: 1.45;
+      }
+
+      .rcl-feature .rcl-feature-art {
+        position: relative;
+        left: auto;
+        right: auto;
+        bottom: auto;
+      }
+
+      .rcl-sunglasses {
+        width: 94%;
+        align-self: flex-start;
+      }
+
+      .rcl-mailbox {
+        width: 62%;
+        align-self: flex-end;
+      }
+
+      .rcl-swag-grid {
+        grid-template-columns: 1fr;
+        gap: 36px;
+        max-width: 440px;
+      }
+    }
+
   </style>
 </head>
 <body>
@@ -628,6 +805,41 @@
       </div>
     </div>
   </main>
+
+  <!-- COMMUNITY AND RADICAL SWAG: original supplied illustrations -->
+  <div class="rcl-community">
+    <section class="rcl-feature rcl-join" aria-labelledby="rcl-join-title">
+      <div class="rcl-feature-copy">
+        <h2 id="rcl-join-title">Become a Radical Cat Lady Today!</h2>
+        <p>You too can become a RCL if you wanted! You've already completed the first part by being radical. To fully become a RCL, you must adopt a cat from a local shelter. Adopting not only gives these kitties a loving home, it also makes you an official RCL. Ready to become a RCL? Click the button below.</p>
+        <a class="rcl-ready" href="https://www.petfinder.com/" target="_blank" rel="noopener noreferrer">I'M READY!</a>
+      </div>
+      <img class="rcl-feature-art rcl-sunglasses" src="assets/community/Frame%202.png" width="720" height="507" alt="Dark sunglasses with a white sparkle" loading="lazy" />
+    </section>
+
+    <section class="rcl-feature rcl-nominate" aria-labelledby="rcl-nominate-title">
+      <div class="rcl-feature-copy">
+        <h2 id="rcl-nominate-title">Know a Radical<br />Cat Lady?</h2>
+        <p>Think someone deserves to be on the map of Radical Cat Ladies? Shoot me an email with a picture of them and their kitties, and a short explanation of what makes them radical. Remember to include where they're from and a picture of a kitty from there!</p>
+      </div>
+      <img class="rcl-feature-art rcl-mailbox" src="assets/community/Layer_3.png" width="544" height="747" alt="Blue mailbox with an orange flag" loading="lazy" />
+    </section>
+  </div>
+
+  <section class="rcl-swag" aria-labelledby="rcl-swag-title">
+    <h2 id="rcl-swag-title">Radical Swag</h2>
+    <div class="rcl-swag-grid">
+      <figure class="rcl-swag-item">
+        <img src="assets/community/Frame%205.png" width="572" height="592" alt="Four Radical Cat Lady sticker designs" loading="lazy" />
+        <figcaption>Stickers</figcaption>
+      </figure>
+      <figure class="rcl-swag-item">
+        <img src="assets/community/Frame%204.png" width="548" height="537" alt="Cream Radical Cat Lady shirt with blue trim and yellow paw prints" loading="lazy" />
+        <figcaption>Shirts</figcaption>
+      </figure>
+    </div>
+  </section>
+
 
   <!-- =========================================================
        PROFILE POPUP MODAL (Taiwan & United Kingdom)
