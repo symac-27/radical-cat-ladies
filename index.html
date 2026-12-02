@@ -1157,15 +1157,6 @@
       transition: none;
     }
 
-    .rcl-yarn-scene.is-unrolling .rcl-yarn-thread {
-      width: 35.6%;
-    }
-
-    .rcl-yarn-scene.is-unrolling .rcl-yarn-ball {
-      left: 8.3%;
-      transform: rotate(-240deg);
-    }
-
     @media (prefers-reduced-motion: reduce) {
       .rcl-yarn-thread,
       .rcl-yarn-ball { transition: none; }
@@ -1536,9 +1527,10 @@
           "leftImg": "assets/profiles/france.webp",
           "leftAlt": "Cat in France",
           "portraitImg": "assets/profiles/brigitte-bardot.jpg",
+          "portraitPosition": "50% 75%",
           "portraitAlt": "Portrait of Brigitte Bardot",
           "secondaryImg": "assets/profiles/brigitte-bardot-cat.jpeg",
-          "secondaryPosition": "50% 22%",
+          "secondaryPosition": "50% 65%",
           "secondaryAlt": "Brigitte Bardot with cats",
           "coords": [
             2.2,
@@ -1639,6 +1631,7 @@
         modalLeftImg.alt = profile.leftAlt;
         modalPortraitImg.src = profile.portraitImg;
         modalPortraitImg.alt = profile.portraitAlt;
+        modalPortraitImg.style.objectPosition = profile.portraitPosition || "50% 50%";
         modalKicker.textContent = profile.kicker;
         modalTitle.innerHTML = profile.titleHtml;
         modalDescription.textContent = profile.description;
@@ -2157,6 +2150,10 @@
       let drag = null;
       let controlled = false;
       let observer = null;
+      let autoStarted = false;
+      let animationFrame = null;
+      const rollTarget = 8.3;
+      const rollDuration = 2400;
 
       function setPosition(left) {
         position = Math.max(minLeft, Math.min(maxLeft, left));
@@ -2168,14 +2165,57 @@
         ball.setAttribute("aria-valuenow", Math.round((position - minLeft) / (maxLeft - minLeft) * 100));
       }
 
+      function stopWatching() {
+        if (observer) observer.disconnect();
+        window.removeEventListener("scroll", checkYarnVisibility, true);
+        window.removeEventListener("resize", checkYarnVisibility);
+      }
+
       function takeControl() {
         if (controlled) return;
-        // Freeze at the exact current position, even mid-scroll animation.
-        const current = parseFloat(getComputedStyle(ball).left) / scene.clientWidth * 100;
         controlled = true;
-        if (observer) observer.disconnect();
+        stopWatching();
+        if (animationFrame !== null) {
+          cancelAnimationFrame(animationFrame);
+          animationFrame = null;
+        }
         scene.classList.add("is-controlled");
-        setPosition(Number.isFinite(current) ? current : initialLeft);
+        setPosition(position);
+      }
+
+      function startAutoRoll() {
+        if (autoStarted || controlled) return;
+        autoStarted = true;
+        stopWatching();
+        scene.classList.add("is-controlled");
+        if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+          setPosition(rollTarget);
+          return;
+        }
+
+        // Animate the same position used by drag controls, so the yarn and
+        // its thread always move together and grabbing the ball never jumps.
+        let startTime = null;
+        const start = position;
+        function rollFrame(time) {
+          if (controlled) return;
+          if (startTime === null) startTime = time;
+          const progress = Math.min(1, (time - startTime) / rollDuration);
+          const eased = 1 - Math.pow(1 - progress, 3);
+          setPosition(start + (rollTarget - start) * eased);
+          animationFrame = progress < 1 ? requestAnimationFrame(rollFrame) : null;
+        }
+        animationFrame = requestAnimationFrame(rollFrame);
+      }
+
+      function checkYarnVisibility() {
+        if (autoStarted || controlled) return;
+        const bounds = ball.getBoundingClientRect();
+        const visibleHeight = Math.min(bounds.bottom, window.innerHeight) - Math.max(bounds.top, 0);
+        if (bounds.height > 0 && visibleHeight >= bounds.height * 0.3 &&
+            bounds.right > 0 && bounds.left < window.innerWidth) {
+          startAutoRoll();
+        }
       }
 
       ball.addEventListener("pointerdown", function (event) {
@@ -2209,21 +2249,16 @@
         else setPosition(position + (event.key === "ArrowLeft" ? -2 : 2));
       });
 
+      // Observe the ball itself, not the larger decorative section.
+      // Scroll and resize checks also cover browsers without an observer.
+      window.addEventListener("scroll", checkYarnVisibility, { passive: true, capture: true });
+      window.addEventListener("resize", checkYarnVisibility, { passive: true });
       if ("IntersectionObserver" in window) {
-        observer = new IntersectionObserver(function (entries) {
-          entries.forEach(function (entry) {
-            if (entry.isIntersecting && !controlled) {
-              scene.classList.add("is-unrolling");
-              ball.setAttribute("aria-valuenow", Math.round((8.3 - minLeft) / (maxLeft - minLeft) * 100));
-              observer.disconnect();
-            }
-          });
-        }, { threshold: 0.3 });
-        observer.observe(scene);
-      } else {
-        scene.classList.add("is-unrolling");
-        ball.setAttribute("aria-valuenow", Math.round((8.3 - minLeft) / (maxLeft - minLeft) * 100));
+        observer = new IntersectionObserver(checkYarnVisibility, { threshold: 0.3 });
+        observer.observe(ball);
       }
+      ball.addEventListener("load", checkYarnVisibility, { once: true });
+      requestAnimationFrame(checkYarnVisibility);
 
       head.addEventListener("click", function () {
         head.classList.remove("is-bopping");
