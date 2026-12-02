@@ -246,9 +246,11 @@
       font-weight: 700;
       box-shadow: 0 3px 0 var(--map-outline);
       opacity: 0;
-      transform: translate(-50%, -125%);
       transition: opacity 0.12s ease;
-      white-space: nowrap;
+      max-width: calc(100% - 16px);
+      white-space: normal;
+      overflow-wrap: anywhere;
+      width: max-content;
       z-index: 20;
     }
 
@@ -495,11 +497,11 @@
       margin-top: 8px;
     }
 
-    /* Half-size lounging illustration, cropped to its original visible artwork. */
+    /* Slightly enlarged lounging illustration, preserving the original crop. */
     .modal-lay-lady-frame {
       position: relative;
-      width: 50%;
-      max-width: 187px;
+      width: 60%;
+      max-width: 224.4px;
       aspect-ratio: 284 / 196;
       overflow: hidden;
     }
@@ -1056,6 +1058,33 @@
       const tooltip = document.getElementById("map-tooltip");
       const statusEl = document.getElementById("map-status");
 
+      // The browser paints native cursors above the page. Keep the label
+      // outside the full 60px paw, flipping below it when near the top edge.
+      function positionMapTooltip(event) {
+        const rect = stage.getBoundingClientRect();
+        const originX = rect.left + stage.clientLeft;
+        const originY = rect.top + stage.clientTop;
+        const x = event.clientX - originX;
+        const y = event.clientY - originY;
+        const inset = 8;
+        const clearance = 42;
+        const minX = Math.max(inset, -originX + inset);
+        const maxX = Math.min(stage.clientWidth - inset, window.innerWidth - originX - inset);
+        const minY = Math.max(inset, -originY + inset);
+        const maxY = Math.min(stage.clientHeight - inset, window.innerHeight - originY - inset);
+        tooltip.style.maxWidth = Math.max(1, maxX - minX) + "px";
+        const w = tooltip.offsetWidth;
+        const h = tooltip.offsetHeight;
+        const left = Math.max(minX, Math.min(x - w / 2, maxX - w));
+        const above = y - clearance - h;
+        const below = y + clearance;
+        const top = above >= minY ? above :
+          (below + h <= maxY ? below :
+          Math.max(minY, Math.min(y - minY > maxY - y ? above : below, maxY - h)));
+        tooltip.style.left = left + "px";
+        tooltip.style.top = top + "px";
+      }
+
       const modal = document.getElementById("profile-modal");
       const closeModalBtn = document.getElementById("modal-close-btn");
       const modalLeftImg = document.getElementById("modal-left-img");
@@ -1242,12 +1271,11 @@
                 ? PROFILES[profileKey].label
                 : (d.properties && d.properties.name) || "Country";
               tooltip.textContent = label;
+              positionMapTooltip(event);
               tooltip.classList.add("visible");
             })
             .on("mousemove", function (event) {
-              const rect = stage.getBoundingClientRect();
-              tooltip.style.left = event.clientX - rect.left + "px";
-              tooltip.style.top = event.clientY - rect.top + "px";
+              positionMapTooltip(event);
             })
             .on("mouseleave", function () {
               tooltip.classList.remove("visible");
@@ -1283,14 +1311,13 @@
               .attr("role", "button")
               .attr("tabindex", "0")
               .attr("aria-label", profile.label)
-              .on("mouseenter", function () {
+              .on("mouseenter", function (event) {
                 tooltip.textContent = profile.label;
+                positionMapTooltip(event);
                 tooltip.classList.add("visible");
               })
               .on("mousemove", function (event) {
-                const rect = stage.getBoundingClientRect();
-                tooltip.style.left = event.clientX - rect.left + "px";
-                tooltip.style.top = event.clientY - rect.top + "px";
+                positionMapTooltip(event);
               })
               .on("mouseleave", function () {
                 tooltip.classList.remove("visible");
