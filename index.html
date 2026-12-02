@@ -495,12 +495,11 @@
       margin-top: 8px;
     }
 
-    /* Three times the former 220px image width, minus blank margins.
-       Fit the visible illustration within its own column on smaller screens. */
+    /* Half-size lounging illustration, cropped to its original visible artwork. */
     .modal-lay-lady-frame {
       position: relative;
-      width: 100%;
-      max-width: 374px;
+      width: 50%;
+      max-width: 187px;
       aspect-ratio: 284 / 196;
       overflow: hidden;
     }
@@ -1095,6 +1094,54 @@
           secondaryImg: "rebecca-pow-mp-field.jpg",
           secondaryAlt: "Rebecca Pow in a wildflower field",
           coords: [-2.2, 52.8]
+        },
+        australia: {
+          "label": "Australia — Janet Rice",
+          "kicker": "AUSTRALIA",
+          "titleHtml": "Janet<br />Rice",
+          "description": "Janet Rice represented Victoria in the Australian Senate from 2014 to 2024 as a member of the Australian Greens. A former mayor of Maribyrnong, she advocated for climate action and helped campaign for marriage equality, which became law in Australia in 2017.",
+          "leftImg": "assets/profiles/australia.jpeg",
+          "leftAlt": "Cat in Australia",
+          "portraitImg": "assets/profiles/Janet-rice-2019.jpg",
+          "portraitAlt": "Portrait of Janet Rice",
+          "secondaryImg": "assets/profiles/janet%20rice%20cat.jpg",
+          "secondaryAlt": "Janet Rice cat photo",
+          "coords": [
+            144.9631,
+            -37.8136
+          ]
+        },
+        scotland: {
+          "label": "Scotland — Maggie Chapman",
+          "kicker": "SCOTLAND",
+          "titleHtml": "Maggie<br />Chapman",
+          "description": "Maggie Chapman was first elected to the Scottish Parliament for North East Scotland in 2021. A former Edinburgh councillor and co-convener of the Scottish Greens, she has worked on social justice and participatory democracy. She served as rector of the University of Aberdeen and was elected rector of the University of Dundee in 2025.",
+          "leftImg": "assets/profiles/scotland.jpeg",
+          "leftAlt": "Cat in Scotland",
+          "portraitImg": "assets/profiles/Maggie_Chapman_MSP.jpg",
+          "portraitAlt": "Portrait of Maggie Chapman",
+          "secondaryImg": "assets/profiles/maggie%20chapman%20cat.jpg",
+          "secondaryAlt": "Maggie Chapman cat photo",
+          "coords": [
+            -3.8,
+            56.8
+          ]
+        },
+        france: {
+          "label": "France — Marine Le Pen",
+          "kicker": "FRANCE",
+          "titleHtml": "Marine<br />Le Pen",
+          "description": "Marine Le Pen is a French far-right politician who led the National Rally from 2011 to 2022 and reached the presidential runoff in both 2017 and 2022. She was elected to the National Assembly in 2017. Her conviction for embezzlement of European Parliament funds was upheld on appeal in 2026.",
+          "leftImg": "assets/profiles/france.webp",
+          "leftAlt": "Cat in France",
+          "portraitImg": "assets/profiles/Marine_Le_Pen_2025_(3x4_cropped).jpg",
+          "portraitAlt": "Portrait of Marine Le Pen",
+          "secondaryImg": "assets/profiles/Marine%20Le%20Pen%20cat.jpeg",
+          "secondaryAlt": "Marine Le Pen cat photo",
+          "coords": [
+            2.2,
+            46.6
+          ]
         }
       };
 
@@ -1151,6 +1198,9 @@
         const id = String(feature.id || "");
         if (name === "Taiwan" || id === "158") return "taiwan";
         if (name === "United Kingdom" || id === "826") return "uk";
+        if (name === "Australia" || id === "036" || id === "36") return "australia";
+        if (name === "France" || id === "250") return "france";
+        if (name === "Scotland") return "scotland";
         return null;
       }
 
@@ -1225,7 +1275,7 @@
           const pinGroups = [];
           const pinInners = [];
 
-          // Create a cat pin for each profile (Taiwan & UK)
+          // Create a cat pin for each profile
           pinEntries.forEach(function ([key, profile]) {
             const group = mapLayer
               .append("g")
