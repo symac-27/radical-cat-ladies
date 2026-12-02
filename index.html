@@ -832,6 +832,177 @@
       .rcl-footer-icons { justify-content: flex-start; }
     }
 
+
+    /* Nomination form: match the supplied two-column design. */
+    .rcl-nominate {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      column-gap: 6%;
+      align-items: start;
+      padding: 6.5% 7.1% 5.5%;
+    }
+
+    .rcl-nominate .rcl-feature-copy {
+      position: relative;
+      top: auto;
+      left: auto;
+      width: 100%;
+      grid-column: 1;
+    }
+
+    .rcl-nominate h2 {
+      margin-bottom: clamp(24px, 3vw, 44px);
+    }
+
+    .rcl-nominate .rcl-mailbox {
+      right: 4.1%;
+      width: 39.7%;
+      bottom: 0;
+    }
+
+    .rcl-nomination-form {
+      display: grid;
+      gap: clamp(18px, 2.2vw, 31px);
+      margin-top: clamp(22px, 2.5vw, 36px);
+      font-size: clamp(0.9rem, 1.4vw, 1.2rem);
+    }
+
+    .rcl-nomination-fields {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: clamp(12px, 2.1vw, 30px);
+    }
+
+    .rcl-nomination-form input[type="text"],
+    .rcl-nomination-form textarea {
+      display: block;
+      min-width: 0;
+      width: 100%;
+      border: 0;
+      border-radius: 5px;
+      padding: clamp(12px, 1.15vw, 17px);
+      color: #397da7;
+      background: #fff;
+      font: inherit;
+      line-height: 1.4;
+    }
+
+    .rcl-nomination-form input[type="text"] {
+      min-height: clamp(44px, 4.15vw, 60px);
+    }
+
+    .rcl-nomination-form textarea {
+      min-height: clamp(120px, 10.3vw, 150px);
+      resize: vertical;
+    }
+
+    .rcl-nomination-form input::placeholder,
+    .rcl-nomination-form textarea::placeholder {
+      color: #75a0c8;
+      opacity: 1;
+    }
+
+    .rcl-nomination-form input:focus-visible,
+    .rcl-nomination-form textarea:focus-visible,
+    .rcl-nomination-form button:focus-visible,
+    .rcl-file-input:focus-visible + .rcl-file-button {
+      outline: 3px solid #397da7;
+      outline-offset: 3px;
+    }
+
+    .rcl-nomination-upload {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: clamp(12px, 2.1vw, 30px);
+      align-items: start;
+      line-height: 1.4;
+    }
+
+    .rcl-upload-control {
+      position: relative;
+      min-width: 0;
+    }
+
+    .rcl-file-input {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      clip-path: inset(50%);
+      overflow: hidden;
+    }
+
+    .rcl-file-button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      min-height: clamp(44px, 4.15vw, 60px);
+      width: max-content;
+      max-width: 100%;
+      padding: 10px clamp(12px, 1.6vw, 23px);
+      background: #FFCD57;
+      color: #fff;
+      border-radius: 5px;
+      font: inherit;
+      transition: background-color 0.18s ease;
+    }
+
+    .rcl-file-button:hover { background: #e9ac39; }
+    .rcl-file-button svg {
+      width: 23px;
+      height: 23px;
+      flex-shrink: 0;
+      stroke: currentColor;
+      stroke-width: 2;
+      fill: none;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .rcl-nomination-submit {
+      justify-self: start;
+      border: none;
+      margin-top: clamp(8px, 2.2vw, 28px);
+      min-width: clamp(150px, 14.5vw, 210px);
+      min-height: clamp(49px, 4.6vw, 66px);
+    }
+
+    .rcl-nomination-form .rcl-form-message,
+    .rcl-nomination-form .rcl-form-note {
+      font-size: 0.8rem;
+      line-height: 1.4;
+      overflow-wrap: anywhere;
+    }
+    .rcl-form-message:not([hidden]) { display: block; }
+    .rcl-form-message:empty { display: none; }
+    .rcl-nomination-form .rcl-form-note { margin-top: -12px; }
+    #nominee-file-name:not(:empty) { margin-top: 7px; }
+
+    @media (max-width: 820px) {
+      .rcl-feature.rcl-nominate {
+        display: flex;
+        flex-direction: column;
+        gap: 28px;
+        min-height: 0;
+        padding: 48px 7.1% 0;
+      }
+      .rcl-nominate .rcl-mailbox {
+        position: relative;
+        right: auto;
+        bottom: auto;
+        width: min(62%, 340px);
+        align-self: flex-end;
+      }
+      .rcl-nomination-form { font-size: 1rem; }
+    }
+
+    @media (max-width: 420px) {
+      .rcl-nomination-fields,
+      .rcl-nomination-upload {
+        grid-template-columns: 1fr;
+      }
+    }
   </style>
 </head>
 <body>
@@ -905,8 +1076,29 @@
     <section class="rcl-feature rcl-nominate" aria-labelledby="rcl-nominate-title">
       <div class="rcl-feature-copy">
         <h2 id="rcl-nominate-title">Know a Radical<br />Cat Lady?</h2>
-        <p>Think someone deserves to be on the map of Radical Cat Ladies? Shoot me an email with a picture of them and their kitties. Provide a short explanation of what makes them radical, where they're from, and a picture of a kitty from that place.</p>
-        <a class="rcl-ready" href="mailto:symac@bu.edu">FILL ME IN</a>
+        <p>Think someone deserves to be on the map of Radical Cat Ladies?<br />Fill me in with the form below.</p>
+        <form class="rcl-nomination-form" id="rcl-nomination-form">
+          <div class="rcl-nomination-fields">
+            <input type="text" id="nominee-name" name="name" placeholder="Her Name" aria-label="Her Name" maxlength="120" required />
+            <input type="text" id="nominee-origin" name="origin" placeholder="Where She’s From" aria-label="Where She’s From" maxlength="120" required />
+          </div>
+          <textarea id="nominee-reason" name="reason" rows="4" placeholder="Why do you think they’re a Radical Cat Lady? (max 50 words)" aria-label="Why do you think they’re a Radical Cat Lady? Maximum 50 words" aria-describedby="nominee-word-message" required></textarea>
+          <span class="rcl-form-message" id="nominee-word-message" aria-live="polite" hidden></span>
+          <div class="rcl-nomination-upload">
+            <label for="nominee-photo" class="rcl-upload-copy">Upload a picture you took of a cat from their place of origin</label>
+            <div class="rcl-upload-control">
+              <input class="rcl-file-input" id="nominee-photo" name="photo" type="file" accept="image/*" aria-describedby="nominee-file-name nomination-delivery-note" required />
+              <label class="rcl-file-button" for="nominee-photo">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V3m-5 5 5-5 5 5M3 12v9h18v-9"/></svg>
+                <span>Choose File</span>
+              </label>
+              <span id="nominee-file-name" class="rcl-form-message" aria-live="polite"></span>
+            </div>
+          </div>
+          <button class="rcl-ready rcl-nomination-submit" type="submit">SUBMIT</button>
+          <p class="rcl-form-note" id="nomination-delivery-note">Submit opens your email app. Attach the selected photo before sending.</p>
+          <p class="rcl-form-message" id="nomination-status" role="status" hidden></p>
+        </form>
       </div>
       <img class="rcl-feature-art rcl-mailbox" src="assets/community/Layer_3.png" width="544" height="747" alt="Blue mailbox with an orange flag" loading="lazy" />
     </section>
@@ -1614,6 +1806,56 @@
         window.open("https://www.instagram.com/", "_blank", "noopener,noreferrer");
         const copied = await copyLink();
         status.textContent = copied ? "Link copied! Paste it into Instagram." : "Copy the link from the dialog, then paste it into Instagram.";
+      });
+    })();
+  </script>
+
+  <script>
+    (function () {
+      const form = document.getElementById("rcl-nomination-form");
+      const reason = document.getElementById("nominee-reason");
+      const photo = document.getElementById("nominee-photo");
+      const wordMessage = document.getElementById("nominee-word-message");
+      const filename = document.getElementById("nominee-file-name");
+      const status = document.getElementById("nomination-status");
+
+      function checkWords() {
+        const words = reason.value.trim().split(/\s+/).filter(Boolean).length;
+        const invalid = words > 50;
+        reason.setCustomValidity(invalid ? "Please limit your explanation to 50 words." : "");
+        wordMessage.hidden = !invalid;
+        wordMessage.textContent = invalid ? words + "/50 words — please shorten your explanation." : "";
+      }
+      reason.addEventListener("input", checkWords);
+      photo.addEventListener("change", function () {
+        const file = photo.files[0];
+        const invalid = file && !file.type.startsWith("image/") &&
+          !/\.(png|jpe?g|webp|gif|heic|heif|avif|bmp|tiff?)$/i.test(file.name);
+        photo.setCustomValidity(invalid ? "Please choose an image file." : "");
+        filename.textContent = file ? file.name : "";
+      });
+
+      form.addEventListener("submit", function (event) {
+        event.preventDefault();
+        checkWords();
+        if (!form.reportValidity()) return;
+        const name = document.getElementById("nominee-name").value.trim();
+        const origin = document.getElementById("nominee-origin").value.trim();
+        const file = photo.files[0];
+        const subject = "Radical Cat Lady nomination: " + name;
+        const body = [
+          "Her Name: " + name,
+          "Where She's From: " + origin,
+          "",
+          "Why she's a Radical Cat Lady:",
+          reason.value.trim(),
+          "",
+          "Selected cat photo: " + file.name,
+          "Please attach this photo before sending."
+        ].join("\r\n");
+        status.hidden = false;
+        status.textContent = "Your email draft is ready to open. Please attach " + file.name + " in your email app and send it to symac@bu.edu.";
+        window.location.href = "mailto:symac@bu.edu?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
       });
     })();
   </script>
