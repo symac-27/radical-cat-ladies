@@ -237,8 +237,17 @@
       cursor: pointer;
     }
 
-    /* Pin transforms are controlled exclusively by D3's inverse zoom scale.
-       Do not animate or override them on hover; the pins must stay fixed-size. */
+    /* D3 counter-scales .map-pin-inner; hover scales only its child. */
+    .map-pin-hover {
+      transform-box: view-box;
+      transform-origin: 0px 0px;
+      transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+      transform: scale(1);
+    }
+
+    .map-pin-group:hover .map-pin-hover {
+      transform: scale(1.12);
+    }
 
     /* Hover Tooltip */
     .map-tooltip {
@@ -923,6 +932,8 @@
             const inner = group.append("g").attr("class", "map-pin-inner");
 
             inner
+              .append("g")
+              .attr("class", "map-pin-hover")
               .append("image")
               .attr("href", "Artboard 2pin_2.png")
               .attr("width", PIN_WIDTH)
