@@ -968,15 +968,13 @@
       min-height: clamp(49px, 4.6vw, 66px);
     }
 
-    .rcl-nomination-form .rcl-form-message,
-    .rcl-nomination-form .rcl-form-note {
+    .rcl-nomination-form .rcl-form-message {
       font-size: 0.8rem;
       line-height: 1.4;
       overflow-wrap: anywhere;
     }
     .rcl-form-message:not([hidden]) { display: block; }
     .rcl-form-message:empty { display: none; }
-    .rcl-nomination-form .rcl-form-note { margin-top: -12px; }
     #nominee-file-name:not(:empty) { margin-top: 7px; }
 
     @media (max-width: 820px) {
@@ -1123,7 +1121,7 @@
     <section class="rcl-feature rcl-nominate" aria-labelledby="rcl-nominate-title">
       <div class="rcl-feature-copy">
         <h2 id="rcl-nominate-title">Know a Radical<br />Cat Lady?</h2>
-        <p>Think someone deserves to be on the map of Radical Cat Ladies?<br />Fill me in with the form below.</p>
+        <p>Think someone deserves to be on the map of Radical Cat Ladies? Fill me in with the form below.</p>
         <form class="rcl-nomination-form" id="rcl-nomination-form">
           <div class="rcl-nomination-fields">
             <input type="text" id="nominee-name" name="name" placeholder="Her Name" aria-label="Her Name" maxlength="120" required />
@@ -1134,7 +1132,7 @@
           <div class="rcl-nomination-upload">
             <label for="nominee-photo" class="rcl-upload-copy">Upload a picture you took of a cat from their place of origin</label>
             <div class="rcl-upload-control">
-              <input class="rcl-file-input" id="nominee-photo" name="photo" type="file" accept="image/*" aria-describedby="nominee-file-name nomination-delivery-note" required />
+              <input class="rcl-file-input" id="nominee-photo" name="photo" type="file" accept="image/*" aria-describedby="nominee-file-name" required />
               <label class="rcl-file-button" for="nominee-photo">
                 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V3m-5 5 5-5 5 5M3 12v9h18v-9"/></svg>
                 <span>Choose File</span>
@@ -1143,8 +1141,6 @@
             </div>
           </div>
           <button class="rcl-ready rcl-nomination-submit" type="submit">SUBMIT</button>
-          <p class="rcl-form-note" id="nomination-delivery-note">Submit opens your email app. Attach the selected photo before sending.</p>
-          <p class="rcl-form-message" id="nomination-status" role="status" hidden></p>
         </form>
       </div>
       <img class="rcl-feature-art rcl-mailbox" src="assets/community/Layer_3.png" width="544" height="747" alt="Blue mailbox with an orange flag" loading="lazy" />
@@ -1437,6 +1433,7 @@
           "portraitImg": "assets/profiles/katy-perry.jpg",
           "portraitAlt": "Portrait of Katy Perry",
           "secondaryImg": "assets/profiles/katy-perry-cat.jpeg",
+          "secondaryPosition": "50% 0%",
           "secondaryAlt": "Katy Perry cat photo",
           "coords": [
             -119.7,
@@ -1453,6 +1450,7 @@
           "portraitImg": "assets/profiles/taylor-swift.jpg",
           "portraitAlt": "Portrait of Taylor Swift",
           "secondaryImg": "assets/profiles/taylor-swift-cat.jpg",
+          "secondaryPosition": "50% 0%",
           "secondaryAlt": "Taylor Swift cat photo",
           "coords": [
             -98.4,
@@ -1485,6 +1483,7 @@
           "portraitImg": "assets/profiles/risa-hontiveros.jpg",
           "portraitAlt": "Portrait of Risa Hontiveros",
           "secondaryImg": "assets/profiles/risa-hontiveros-cat.jpeg",
+          "secondaryPosition": "50% 8%",
           "secondaryAlt": "Risa Hontiveros cat photo",
           "coords": [
             121,
@@ -1507,6 +1506,7 @@
         modalDescription.textContent = profile.description;
         modalSecondaryImg.src = profile.secondaryImg;
         modalSecondaryImg.alt = profile.secondaryAlt;
+        modalSecondaryImg.style.objectPosition = profile.secondaryPosition || "50% 50%";
 
         modal.classList.add("open");
         document.body.style.overflow = "hidden";
@@ -1864,7 +1864,6 @@
       const photo = document.getElementById("nominee-photo");
       const wordMessage = document.getElementById("nominee-word-message");
       const filename = document.getElementById("nominee-file-name");
-      const status = document.getElementById("nomination-status");
 
       function checkWords() {
         const words = reason.value.trim().split(/\s+/).filter(Boolean).length;
@@ -1900,9 +1899,14 @@
           "Selected cat photo: " + file.name,
           "Please attach this photo before sending."
         ].join("\r\n");
-        status.hidden = false;
-        status.textContent = "Your email draft is ready to open. Please attach " + file.name + " in your email app and send it to symac@bu.edu.";
-        window.location.href = "mailto:symac@bu.edu?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
+        const emailDraft = "mailto:symac@bu.edu?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
+        form.reset();
+        reason.setCustomValidity("");
+        photo.setCustomValidity("");
+        wordMessage.hidden = true;
+        wordMessage.textContent = "";
+        filename.textContent = "";
+        window.location.href = emailDraft;
       });
     })();
   </script>
