@@ -60,33 +60,17 @@
       background-color: var(--bg-cream);
     }
 
-    /* Band 1: Top warm orange stripe */
-    .band-top {
+    /* Full-width room illustration, cropped only to remove its blank lower canvas. */
+    .hero-room {
       width: 100%;
-      height: clamp(72px, 14vw, 175px);
-      background-color: var(--band-orange);
+      aspect-ratio: 1280 / 442;
+      overflow: hidden;
     }
 
-    /* Band 2: Golden yellow stripe anchoring the PNG illustration along the horizon */
-    .band-middle {
-      position: relative;
-      width: 100%;
-      height: clamp(135px, 24vw, 290px);
-      background-color: var(--band-gold);
-      display: flex;
-      align-items: flex-end;
-      justify-content: center;
-      overflow: visible;
-      z-index: 2;
-    }
-
-    /* Exact PNG illustration scaled cleanly and shifted down so its baseline rests on the horizon */
     .hero-illustration {
-      width: min(94vw, 1180px);
+      width: 100%;
       height: auto;
       display: block;
-      transform: translateY(44.5%);
-      pointer-events: none;
       user-select: none;
     }
 
@@ -746,6 +730,11 @@
       }
     }
 
+    /* Keep the supplied paw cursor throughout the page, including map controls. */
+    html, body, body * {
+      cursor: url("paw%20cursor.png") 30 30, auto !important;
+    }
+
   </style>
 </head>
 <body>
@@ -753,15 +742,14 @@
        HERO HEADER
        ========================================================= -->
   <header class="hero-header">
-    <!-- Top Orange Band (#FA903E) -->
-    <div class="band-top"></div>
-
-    <!-- Middle Golden Yellow Band (#FFCD57) with PNG Illustration -->
-    <div class="band-middle">
+    <div class="hero-room">
       <img
-        src="Artboard 1header_2.png"
-        alt="Illustration of a cat lounging next to a ball of yarn and a woman knitting in a rocking chair"
+        src="header.png"
+        onerror="this.onerror=null; this.src='Artboard 1header_2.png';"
+        alt="A cozy room with trophies, plants, a lounging cat, and a woman knitting in a rocking chair"
         class="hero-illustration"
+        width="1280"
+        height="832"
       />
     </div>
 
