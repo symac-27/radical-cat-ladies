@@ -63,7 +63,7 @@
     /* Full-width room illustration, cropped only to remove its blank lower canvas. */
     .hero-room {
       width: 100%;
-      aspect-ratio: 1280 / 442;
+      aspect-ratio: 1851 / 636;
       overflow: hidden;
     }
 
@@ -488,24 +488,37 @@
     /* Bottom row inside the yellow window: laying lady illustration on the left, photo on the right */
     .modal-bottom-row {
       display: grid;
-      grid-template-columns: minmax(150px, 0.78fr) 1.22fr;
+      grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
       gap: clamp(20px, 3vw, 36px);
       align-items: end;
       width: 100%;
       margin-top: 8px;
     }
 
+    /* Three times the former 220px image width, minus blank margins.
+       Fit the visible illustration within its own column on smaller screens. */
+    .modal-lay-lady-frame {
+      position: relative;
+      width: 100%;
+      max-width: 374px;
+      aspect-ratio: 284 / 196;
+      overflow: hidden;
+    }
+
     .modal-lay-lady {
-      width: clamp(145px, 95%, 220px);
+      position: absolute;
+      width: 176.40845%;
+      max-width: none;
       height: auto;
+      left: -44.01408%;
+      top: -26.53061%;
       display: block;
-      object-fit: contain;
       pointer-events: none;
       user-select: none;
     }
 
     .modal-secondary-photo {
-      width: clamp(175px, 62%, 250px);
+      width: min(100%, 250px);
       aspect-ratio: 16 / 10.5;
       object-fit: cover;
       display: block;
@@ -532,7 +545,7 @@
       }
 
       .modal-bottom-row {
-        grid-template-columns: 1fr 1fr;
+        grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
         gap: 16px;
       }
 
@@ -765,6 +778,59 @@
       }
     }
 
+
+    /* Footer, matching the supplied blue-and-cream layout. */
+    .rcl-footer {
+      background: #7FA2C1;
+      color: #FFE9A9;
+      min-height: clamp(380px, 42.42vw, 680px);
+      padding: clamp(65px, 11.5vw, 174px) 7.1% clamp(52px, 8vw, 112px);
+    }
+    .rcl-footer-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: clamp(30px, 5vw, 80px);
+      max-width: 1440px;
+      margin: 0 auto;
+      align-items: start;
+    }
+    .rcl-footer-about { padding-top: clamp(0px, 2.2vw, 32px); max-width: 490px; }
+    .rcl-footer h2, .rcl-footer h3 {
+      color: inherit;
+      font-family: 'Rubik One', sans-serif;
+      font-weight: 400;
+      line-height: 1.12;
+    }
+    .rcl-footer h2 { font-size: clamp(2rem, 2.65vw, 2.8rem); margin-bottom: clamp(18px, 2vw, 30px); }
+    .rcl-footer h3 { font-size: clamp(1.2rem, 1.55vw, 1.6rem); margin-bottom: 16px; }
+    .rcl-footer p { font-size: clamp(0.9rem, 1.1vw, 1.1rem); line-height: 1.45; }
+    .rcl-footer-right { display: grid; gap: clamp(30px, 3vw, 48px); justify-items: end; text-align: right; }
+    .rcl-footer-icons { display: flex; justify-content: flex-end; align-items: center; gap: 16px; }
+    .rcl-footer-icon {
+      display: inline-flex; justify-content: center; align-items: center;
+      width: 44px; height: 44px; padding: 6px; border: 0; border-radius: 8px;
+      background: transparent; color: inherit; text-decoration: none;
+      transition: transform 0.2s ease, background-color 0.2s ease;
+    }
+    .rcl-footer-icon:hover, .rcl-footer-icon:focus-visible {
+      transform: translateY(-3px) scale(1.08);
+      background-color: rgba(255, 233, 169, 0.12);
+    }
+    .rcl-footer-icon:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+    .rcl-footer-icon svg {
+      display: block; width: 100%; height: 100%; fill: none; stroke: currentColor;
+      stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round;
+    }
+    .rcl-share-status { margin-top: 8px; max-width: 280px; }
+    .rcl-share-status:empty { display: none; }
+    @media (max-width: 640px) {
+      .rcl-footer { min-height: 0; padding: 54px 7%; }
+      .rcl-footer-grid { grid-template-columns: 1fr; gap: 40px; }
+      .rcl-footer-about { padding-top: 0; }
+      .rcl-footer-right { justify-items: start; text-align: left; gap: 28px; }
+      .rcl-footer-icons { justify-content: flex-start; }
+    }
+
   </style>
 </head>
 <body>
@@ -778,8 +844,8 @@
         onerror="this.onerror=null; this.src='Artboard 1header_2.png';"
         alt="A cozy room with trophies, plants, a lounging cat, and a woman knitting in a rocking chair"
         class="hero-illustration"
-        width="1280"
-        height="832"
+        width="1851"
+        height="1203"
       />
     </div>
 
@@ -838,7 +904,7 @@
     <section class="rcl-feature rcl-nominate" aria-labelledby="rcl-nominate-title">
       <div class="rcl-feature-copy">
         <h2 id="rcl-nominate-title">Know a Radical<br />Cat Lady?</h2>
-        <p>Think someone deserves to be on the map of Radical Cat Ladies? Shoot me an email with a picture of them and their kitties, and a short explanation of what makes them radical. Remember to include where they're from and a picture of a kitty from there!</p>
+        <p>Think someone deserves to be on the map of Radical Cat Ladies? Shoot me an email with a picture of them and their kitties. Provide a short explanation of what makes them radical, where they're from, and a picture of a kitty from that place.</p>
         <a class="rcl-ready" href="mailto:symac@bu.edu">FILL ME IN</a>
       </div>
       <img class="rcl-feature-art rcl-mailbox" src="assets/community/Layer_3.png" width="544" height="747" alt="Blue mailbox with an orange flag" loading="lazy" />
@@ -859,6 +925,34 @@
     </div>
   </section>
 
+
+
+  <footer class="rcl-footer" aria-label="Site footer">
+    <div class="rcl-footer-grid">
+      <section class="rcl-footer-about" aria-labelledby="rcl-about-title">
+        <h2 id="rcl-about-title">About</h2>
+        <p>Created for Boston University’s CFA AR 597 — Experience Design, this website is a student project designed by Syma Chan. This site aims to change the concept of “cat ladies” as undesirable women by showing off the achievements of cat-loving women from around the world.</p>
+      </section>
+      <div class="rcl-footer-right">
+        <section class="rcl-footer-block" aria-labelledby="rcl-spread-title">
+          <h3 id="rcl-spread-title">Spread the Word</h3>
+          <div class="rcl-footer-icons">
+            <button class="rcl-footer-icon" type="button" id="rcl-copy-link" aria-label="Copy website link" title="Copy website link"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13a4.5 4.5 0 0 0 6.36 0l3.2-3.2a4.5 4.5 0 0 0-6.36-6.36l-2 2"/><path d="M14 11a4.5 4.5 0 0 0-6.36 0l-3.2 3.2a4.5 4.5 0 0 0 6.36 6.36l2-2"/></svg></button>
+            <button class="rcl-footer-icon" type="button" id="rcl-share-instagram" aria-label="Share on Instagram" title="Share on Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.4" cy="6.7" r="1" fill="currentColor" stroke="none"/></svg></button>
+            <a class="rcl-footer-icon" id="rcl-share-x" href="https://x.com/intent/post" target="_blank" rel="noopener noreferrer" aria-label="Share on X" title="Share on X"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" stroke="none" d="M17.6 2H21l-7.4 8.46L22.3 22h-6.8l-5.3-6.94L4.1 22H.7l7.92-9.06L.3 2h7l4.8 6.35L17.6 2ZM16.4 20h1.9L6.2 3.9H4.1L16.4 20Z"/></svg></a>
+          </div>
+          <p class="rcl-share-status" id="rcl-share-status" role="status"></p>
+        </section>
+        <section class="rcl-footer-block" aria-labelledby="rcl-talk-title">
+          <h3 id="rcl-talk-title">Let’s Talk</h3>
+          <div class="rcl-footer-icons">
+            <a class="rcl-footer-icon" href="mailto:symac@bu.edu" aria-label="Email symac@bu.edu" title="Email symac@bu.edu"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="2"/><path d="m3.5 7 8.5 6 8.5-6"/></svg></a>
+            <a class="rcl-footer-icon" href="https://www.instagram.com/bugd2027/" target="_blank" rel="noopener noreferrer" aria-label="Instagram @bugd2027" title="@bugd2027"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.4" cy="6.7" r="1" fill="currentColor" stroke="none"/></svg></a>
+          </div>
+        </section>
+      </div>
+    </div>
+  </footer>
 
   <!-- =========================================================
        PROFILE POPUP MODAL (Taiwan & United Kingdom)
@@ -934,11 +1028,13 @@
 
         <!-- Bottom Illustration & Secondary Photo Row (Identical across all pin windows) -->
         <div class="modal-bottom-row" id="modal-bottom-row">
-          <img
-            src="lay lady.png"
-            alt="Illustration of a cool cat lady lounging and giving a thumbs up"
-            class="modal-lay-lady"
-          />
+          <div class="modal-lay-lady-frame">
+            <img
+              src="lay lady.png"
+              alt="Illustration of a cool cat lady lounging and giving a thumbs up"
+              class="modal-lay-lady"
+            />
+          </div>
           <img
             id="modal-secondary-img"
             src="taiwan-tsai-cat.jpg"
@@ -1309,7 +1405,7 @@
 
       document.querySelectorAll(
         ".rcl-community .rcl-feature-copy, .rcl-community .rcl-feature-art, " +
-        ".rcl-swag h2, .rcl-swag-item"
+        ".rcl-swag h2, .rcl-swag-item, .rcl-footer-about, .rcl-footer-block"
       ).forEach(function (element) {
         if (element.classList.contains("rcl-feature-art") ||
             element.matches(".rcl-swag-item + .rcl-swag-item")) {
@@ -1317,6 +1413,47 @@
         }
         element.classList.add("rcl-reveal");
         observer.observe(element);
+      });
+    })();
+  </script>
+
+  <script>
+    (function () {
+      const url = new URL(window.location.href);
+      url.hash = "";
+      url.search = "";
+      const pageUrl = url.href;
+      const status = document.getElementById("rcl-share-status");
+      document.getElementById("rcl-share-x").href =
+        "https://x.com/intent/post?text=" + encodeURIComponent("Check out Radical Cat Ladies!") +
+        "&url=" + encodeURIComponent(pageUrl);
+
+      async function copyLink() {
+        try {
+          if (!navigator.clipboard || !navigator.clipboard.writeText) throw new Error("Clipboard unavailable");
+          await navigator.clipboard.writeText(pageUrl);
+          return true;
+        } catch (error) {
+          window.prompt("Copy this website link:", pageUrl);
+          return false;
+        }
+      }
+      document.getElementById("rcl-copy-link").addEventListener("click", async function () {
+        status.textContent = await copyLink() ? "Website link copied!" : "Copy the link from the dialog.";
+      });
+      document.getElementById("rcl-share-instagram").addEventListener("click", async function () {
+        // Instagram does not provide a public website-link share endpoint.
+        if (typeof navigator.share === "function") {
+          try {
+            await navigator.share({ title: document.title, url: pageUrl });
+            return;
+          } catch (error) {
+            if (error.name === "AbortError") return;
+          }
+        }
+        window.open("https://www.instagram.com/", "_blank", "noopener,noreferrer");
+        const copied = await copyLink();
+        status.textContent = copied ? "Link copied! Paste it into Instagram." : "Copy the link from the dialog, then paste it into Instagram.";
       });
     })();
   </script>
