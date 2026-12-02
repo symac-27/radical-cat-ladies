@@ -1013,7 +1013,7 @@
 
     .rcl-idle-paw {
       position: absolute;
-      width: min(clamp(174px, 19.5vw, 264px), 80vw, 80vh);
+      width: min(clamp(139.2px, 15.6vw, 211.2px), 64vw, 64vh);
       aspect-ratio: 212 / 209;
       transform: translate(-50%, -50%);
       border: 0;
@@ -2080,11 +2080,11 @@
         img.alt = "";
         img.draggable = false;
         paw.appendChild(img);
-        paw.style.setProperty("--paw-angle", (Math.random() * 70 - 35) + "deg");
+        paw.style.setProperty("--paw-angle", Math.floor(Math.random() * 360) + "deg");
 
         // Try to find a free spot in the current viewport.
         const existing = Array.from(overlay.children);
-        // Measure the enlarged paw before placing it; allow for rotation.
+        // Measure the paw before placing it; allow for any rotation.
         overlay.appendChild(paw);
         const pawWidth = paw.offsetWidth;
         const pawHeight = paw.offsetHeight;
